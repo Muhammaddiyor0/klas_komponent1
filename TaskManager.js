@@ -11,10 +11,8 @@ class TaskManager extends Component {
   }
 
   componentDidMount() {
-    const storedTasks = JSON.parse(localStorage.getItem('tasks'));
-    if (storedTasks) {
-      this.setState({ tasks: storedTasks });
-    }
+    const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+    this.setState({ tasks });
   }
 
   componentDidUpdate(prevProps, prevState) {
@@ -24,36 +22,30 @@ class TaskManager extends Component {
   }
 
   addTask = (task) => {
-    const newTask = {
-      id: Date.now(),
-      description: task.description,
-      deadline: task.deadline,
-      completed: false
-    };
-    this.setState({ tasks: [...this.state.tasks, newTask] });
+    this.setState({ tasks: [...this.state.tasks, task] });
   };
 
   toggleComplete = (id) => {
-    const updated = this.state.tasks.map(task => {
+    const tasks = this.state.tasks.map(task => {
       if (task.id === id) task.completed = !task.completed;
       return task;
     });
-    this.setState({ tasks: updated });
+    this.setState({ tasks });
   };
 
   deleteTask = (id) => {
-    const filtered = this.state.tasks.filter(task => task.id !== id);
-    this.setState({ tasks: filtered });
+    const tasks = this.state.tasks.filter(task => task.id !== id);
+    this.setState({ tasks });
   };
 
   render() {
     return (
       <div>
         <TaskForm onAddTask={this.addTask} />
-        <TaskList
-          tasks={this.state.tasks}
-          onToggleComplete={this.toggleComplete}
-          onDeleteTask={this.deleteTask}
+        <TaskList 
+          tasks={this.state.tasks} 
+          onToggleComplete={this.toggleComplete} 
+          onDeleteTask={this.deleteTask} 
         />
       </div>
     );

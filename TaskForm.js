@@ -15,31 +15,33 @@ class TaskForm extends Component {
 
   handleSubmit = (e) => {
     e.preventDefault();
-    if (!this.state.description.trim() || !this.state.deadline.trim()) return;
-    this.props.onAddTask({
-      description: this.state.description,
-      deadline: this.state.deadline
-    });
+    const { description, deadline } = this.state;
+    if (!description || !deadline) return; // валидация
+    const task = {
+      id: Date.now(),
+      description,
+      deadline,
+      completed: false
+    };
+    this.props.onAddTask(task);
     this.setState({ description: '', deadline: '' });
   };
 
   render() {
     return (
-      <form onSubmit={this.handleSubmit} style={{ marginBottom: '20px' }}>
-        <input
-          type="text"
-          name="description"
+      <form onSubmit={this.handleSubmit}>
+        <input 
+          type="text" 
+          name="description" 
           placeholder="Task description"
           value={this.state.description}
           onChange={this.handleChange}
-          style={{ marginRight: '10px', padding: '5px' }}
         />
-        <input
-          type="date"
-          name="deadline"
+        <input 
+          type="date" 
+          name="deadline" 
           value={this.state.deadline}
           onChange={this.handleChange}
-          style={{ marginRight: '10px', padding: '5px' }}
         />
         <button type="submit">Add Task</button>
       </form>
